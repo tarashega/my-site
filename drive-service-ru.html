@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DRIVE SERVICE — автосервис в Киеве</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--panel:#17181b;--line:#2b2d32;--text:#f3f3f4;--muted:#a2a5ad;--red:#e0191f;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--bg);color:var(--text);font:400 16px/1.65 Manrope,system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,4.6rem);max-width:15ch;margin-bottom:24px}
+h2{font-size:clamp(1.7rem,4vw,2.8rem);margin-bottom:36px}
+h3{font-size:1.05rem;margin:14px 0 8px}
+a{color:inherit;text-decoration:none}
+img{display:block;width:100%;height:100%;object-fit:cover;background:var(--panel)}
+.wrap{width:min(1180px,92%);margin:auto}
+section{padding:100px 0}
+header{position:fixed;inset:0 0 auto;z-index:10;background:#0a0a0be8;border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-weight:700}.logo b{color:var(--red)}
+nav{display:flex;gap:30px}
+nav a{color:var(--muted);transition:color .2s}
+nav a:hover,nav a.on{color:var(--text)}
+#burger{display:none;background:none;border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:4px;font:inherit}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:4px;padding:16px 30px;font:700 1rem Manrope,sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{background:#f4252b;transform:translateY(-3px);box-shadow:0 12px 30px #e0191f55}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero{min-height:100svh;display:flex;align-items:flex-end;padding:140px 0 90px;background:linear-gradient(90deg,#0a0a0bee 20%,#0a0a0b55),linear-gradient(0deg,#0a0a0b,transparent 45%),url('https://images.unsplash.com/photo-1760688964699-756df18ed485?auto=format&fit=crop&w=2000&q=80') center/cover,var(--panel)}
+.hero p{max-width:46ch;margin-bottom:34px;color:#d5d6da;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:30px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);border-color:var(--red)}
+.card svg{width:42px;height:42px;fill:none;stroke:var(--red);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card p,.muted{color:var(--muted)}
+.card a{display:inline-block;margin-top:18px;font-weight:700;border-bottom:2px solid var(--red)}
+.dark{background:#111215}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.two figure{aspect-ratio:4/5;max-height:560px}
+ul{list-style:none;margin-top:30px}
+li{padding:18px 0 18px 22px;border-top:1px solid var(--line);border-left:3px solid var(--red)}
+li strong{display:block}
+.gallery{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:320px;gap:12px}
+.gallery button{border:0;background:none;overflow:hidden;cursor:zoom-in;padding:0;border-radius:4px}
+.gallery img{transition:transform .6s}.gallery button:hover img{transform:scale(1.07)}
+dialog{margin:auto;border:0;background:none;max-width:94vw}
+dialog img{max-height:85vh;object-fit:contain;background:none}
+dialog::backdrop{background:#000e}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px;background:var(--panel);padding:36px;border-radius:6px;border-top:3px solid var(--red)}
+label{font-weight:600;font-size:.92rem}
+input,select{width:100%;margin-top:6px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:14px;font:inherit}
+input:focus,select:focus{border-color:var(--red)}
+[aria-invalid=true]{border-color:#ff6b6b}
+.err{display:block;color:#ff8a8a;font-size:.85rem;min-height:1.4em;font-weight:400}
+form .btn,#done{grid-column:1/-1}
+#done p{margin-bottom:16px}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted)}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.show{opacity:1;transform:none}
+@media(max-width:900px){.grid{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}.gallery{grid-auto-rows:200px}
+#burger{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);padding:10px 4%}nav.open{display:flex}nav a{padding:12px 0}}
+@media(max-width:560px){.gallery{grid-template-columns:1fr}.grid,form{grid-template-columns:1fr}section{padding:70px 0}form{padding:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="logo" href="#home">DRIVE <b>SERVICE</b></a>
+<button id="burger" aria-expanded="false" aria-controls="menu">Меню</button>
+<nav id="menu"><a href="#home">Главная</a><a href="#services">Услуги</a><a href="#about">О нас</a><a href="#gallery">Галерея</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<h1>Твой автомобиль заслуживает лучшего</h1>
+<p>Диагностика, ремонт и обслуживание в Киеве. Объясняем, что с авто, и согласовываем работы до их начала.</p>
+<a class="btn" href="#booking">Записаться на сервис</a>
+</div></section>
+
+<section id="services"><div class="wrap">
+<h2>Услуги</h2>
+<div class="grid" id="cards"></div>
+</div></section>
+
+<section class="dark" id="about"><div class="wrap two">
+<div class="rv"><h2>О нас</h2>
+<p class="muted">DRIVE SERVICE — киевский автосервис: от плановой замены масла до ремонта двигателя. Сначала проводим диагностику, затем предлагаем решение и согласовываем стоимость.</p>
+<ul>
+<li><strong>Опытные мастера</strong><span class="muted">Ищут причину неисправности, а не только устраняют симптом.</span></li>
+<li><strong>Современное оборудование</strong><span class="muted">Компьютерная диагностика, подъёмники и шиномонтажные стенды.</span></li>
+<li><strong>Гарантия на работы</strong><span class="muted">Условия гарантии фиксируем при приёме заказа.</span></li>
+</ul></div>
+<figure class="rv"><img loading="lazy" alt="Мастер работает с автомобилем" src="https://images.unsplash.com/photo-1771340012319-0b4fca008b54?auto=format&fit=crop&w=900&q=80"></figure>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+<h2>Галерея</h2>
+<div class="gallery rv" id="photos"></div>
+</div></section>
+<dialog id="box"><img alt=""></dialog>
+
+<section class="dark" id="booking"><div class="wrap two">
+<div class="rv"><h2>Запись на сервис</h2><p class="muted">Оставьте данные и выберите услугу. Сформируем заявку, которую можно отправить нам в Telegram.</p></div>
+<form id="form" class="rv" novalidate>
+<label>Имя<input name="name" autocomplete="name"><span class="err"></span></label>
+<label>Номер телефона<input name="phone" type="tel" autocomplete="tel" placeholder="+380 50 123 45 67"><span class="err"></span></label>
+<label>Марка и модель<input name="car" placeholder="Toyota Camry"><span class="err"></span></label>
+<label>Услуга<select name="service"><option value="">Выберите услугу</option></select><span class="err"></span></label>
+<button class="btn">Отправить заявку</button>
+<div id="done" role="status" hidden><p></p><button type="button" class="btn" id="send">Скопировать и открыть Telegram</button></div>
+</form>
+</div></section>
+
+<section id="contacts"><div class="wrap">
+<h2>Контакты</h2>
+<div class="grid rv">
+<div class="card"><h3>Адрес и телефон</h3><p>г. Киев<br>+380 XX XXX XX XX</p></div>
+<div class="card"><h3>График работы</h3><p>Пн–Сб: 09:00–19:00<br>Воскресенье: выходной</p></div>
+<div class="card"><h3>Мы в сети</h3><p><a id="ig" target="_blank" rel="noopener">Instagram</a> &nbsp; <a id="tg" target="_blank" rel="noopener">Telegram</a></p></div>
+</div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 DRIVE SERVICE, Киев. <a href="#home">Наверх</a></div></footer>
+
+<script>
+// Замените на настоящие ссылки сервиса
+const LINKS = { instagram: 'https://www.instagram.com/', telegram: 'https://t.me/' };
+
+const services = [
+  ['Диагностика автомобиля','Компьютерная проверка систем и поиск причин неисправностей.','M3 12h4l3-7 4 14 3-7h4'],
+  ['Замена масла','Подбор масла по допуску производителя и замена фильтров.','M12 3s7 8 7 12a7 7 0 01-14 0c0-4 7-12 7-12z'],
+  ['Ремонт двигателя','От устранения течи и замены ГРМ до капитального ремонта.','M7 8h9l3 3h2v7h-3l-2 2H8l-3-4H2v-5h3zM9 4h6M12 4v4'],
+  ['Ремонт ходовой','Амортизаторы, рычаги, сайлентблоки и шаровые опоры.','M7 3h10M7 21h10M12 3v3l-5 2 10 3-10 3 10 3-5 2v2'],
+  ['Шиномонтаж','Сезонная замена, балансировка и ремонт проколов.','M12 3a9 9 0 100 18 9 9 0 000-18zM12 8a4 4 0 100 8 4 4 0 000-8zM12 3v5M12 16v5M3 12h5M16 12h5'],
+  ['Тормозная система','Колодки, диски, суппорты и замена тормозной жидкости.','M12 3a9 9 0 109 9h-5a4 4 0 11-4-4zM15 3.500a9 9 0 015.500 5.500']
+];
+const photos = [
+  ['1727893119356-1702fe921cf9','Мастерская с автомобилями'],
+  ['1771340012319-0b4fca008b54','Мастер ремонтирует двигатель'],
+  ['1760688964699-756df18ed485','Тёмный автомобиль в паркинге'],
+  ['1587350811576-c917499a375a','Чёрный BMW']
+];
+const $ = s => document.querySelector(s);
+const url = (id, w) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+const form = $('#form'), select = form.elements.service;
+
+services.forEach(([name, text, path]) => {
+  $('#cards').insertAdjacentHTML('beforeend', `<article class="card rv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg><h3>${name}</h3><p>${text}</p><a href="#booking" data-s="${name}">Записаться</a></article>`);
+  select.add(new Option(name, name));
+});
+$('#cards').onclick = e => { if (e.target.dataset.s) select.value = e.target.dataset.s; };
+
+photos.forEach(([id, alt]) => {
+  const b = document.createElement('button');
+  b.innerHTML = `<img loading="lazy" src="${url(id, 900)}" alt="${alt}">`;
+  b.onclick = () => { const i = $('#box img'); i.src = url(id, 1600); i.alt = alt; $('#box').showModal(); };
+  $('#photos').append(b);
+});
+$('#box').onclick = () => $('#box').close();
+
+$('#ig').href = LINKS.instagram;
+$('#tg').href = LINKS.telegram;
+
+const menu = $('#menu'), burger = $('#burger');
+const toggle = open => { menu.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+burger.onclick = () => toggle(!menu.classList.contains('open'));
+menu.onclick = () => toggle(false);
+
+const rules = {
+  name: [v => /^[\p{L}’' -]{2,}$/u.test(v), 'Введите имя: минимум 2 буквы'],
+  phone: [v => /^(\+?38)?0\d{9}$/.test(v.replace(/[\s()-]/g, '')), 'Формат: +380 50 123 45 67'],
+  car: [v => v.length >= 2, 'Укажите марку и модель'],
+  service: [v => v !== '', 'Выберите услугу']
+};
+function check(field) {
+  const [test, message] = rules[field.name];
+  const ok = test(field.value.trim());
+  field.setAttribute('aria-invalid', !ok);
+  field.nextElementSibling.textContent = ok ? '' : message;
+  return ok;
+}
+let request = '';
+form.oninput = e => { $('#done').hidden = true; if (e.target.getAttribute('aria-invalid') === 'true') check(e.target); };
+form.onsubmit = e => {
+  e.preventDefault();
+  const bad = Object.keys(rules).map(n => form.elements[n]).filter(f => !check(f));
+  if (bad.length) return bad[0].focus();
+  const d = Object.fromEntries(new FormData(form));
+  request = `Заявка DRIVE SERVICE\nИмя: ${d.name}\nТелефон: ${d.phone}\nАвто: ${d.car}\nУслуга: ${d.service}`;
+  $('#done p').textContent = 'Заявка сформирована, но ещё не отправлена. Нажмите кнопку ниже и вставьте текст в чат.';
+  $('#done').hidden = false;
+};
+$('#send').onclick = () => {
+  window.open(LINKS.telegram, '_blank', 'noopener');
+  navigator.clipboard?.writeText(request).then(
+    () => $('#done p').textContent = 'Текст скопирован. Вставьте его в чат Telegram и отправьте.',
+    () => $('#done p').textContent = request);
+  if (!navigator.clipboard) $('#done p').textContent = request;
+};
+
+if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js');
+  const seen = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add('show'); seen.unobserve(x.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => seen.observe(el));
+  const spy = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) menu.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.hash === '#' + x.target.id));
+  }), { rootMargin: '-45% 0px -50%' });
+  document.querySelectorAll('main section').forEach(s => spy.observe(s));
+}
+</script>
+</body>
+</html>
